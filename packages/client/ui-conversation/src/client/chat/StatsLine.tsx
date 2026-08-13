@@ -204,8 +204,9 @@ export const StatsLine = memo(function StatsLine({ useSession, useProjection, t 
     }))
   }
   const line = groups.join(' | ')
-  // The row elides with ellipsis when overlong; a delayed hover tooltip carries
-  // the full line, enabled only while content is actually clipped.
+  // The row wraps instead of eliding, so every figure stays visible; the
+  // delayed hover tooltip stays enabled only while content is actually clipped
+  // (a safety net for consumers that restore single-line eliding).
   const rootRef = useRef<HTMLDivElement | null>(null)
   const [truncated, setTruncated] = useState(false)
   useLayoutEffect(() => {

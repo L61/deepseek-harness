@@ -2,8 +2,9 @@
    shared message column axis (--dsh-chat-content-width). */
 
 .root {
-  /* Block, not flex: text-overflow only elides a block's inline content, so
-     an overlong line ends in … instead of a mid-glyph clip. */
+  /* Block: the row wraps onto extra lines when the locale string or the
+     window is narrower than the content, so every figure stays readable
+     instead of ending in an ellipsis. */
   display: block;
   text-align: center;
   max-width: var(--dsh-chat-content-width);
@@ -14,9 +15,7 @@
   font-size: 12px;
   line-height: 20px;
   color: var(--dsw-alias-label-tertiary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
 }
 
 .sep {
